@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flisky Studio: pembuat map dan game Roblox</title>
+<meta name="description" content="Flisky Studio membuat map, scripting, dan game Roblox utuh. Coba mekanik empat game kami langsung di halaman ini.">
+<meta name="theme-color" content="#1f8fff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flisky Studio: pembuat map dan game Roblox">
+<meta property="og:description" content="Coba mekanik empat game kami langsung di halaman ini.">
+<meta property="og:url" content="https://fliskystudio.github.io/">
+<meta property="og:image" content="https://fliskystudio.github.io/media/pratinjau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0e13'/%3E%3Cpath d='M9 6h15v6H15v3h7v5h-7v7H9z' fill='%23ffd02b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="dunia" aria-hidden="true"></canvas>
+
+<header class="atas">
+  <a class="merek" href="#awal">Flisky Studio</a>
+  <a class="tombol kuning kecil" href="#kontak">Ajak kerja sama</a>
+</header>
+
+<main id="halaman">
+  <section class="adegan" id="awal" data-dunia="0">
+    <div class="isi pembuka">
+      <p class="cadangan judul" aria-hidden="true">FLISKY</p>
+      <h1 class="judul">Saya bikin map dan game Roblox</h1>
+      <p class="sub">Dari baseplate kosong sampai game yang bisa dimainkan.</p>
+      <div class="aksi">
+        <a class="tombol" href="#kontak">Ajak kerja sama</a>
+        <a class="tombol putih" href="#g1">Coba 4 game saya</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="adegan" id="jasa" data-dunia="1">
+    <div class="isi kiri">
+      <h2 class="judul">Kasih saya baseplate kosong</h2>
+      <div class="panel">
+        <ul class="jasa">
+          <li>
+            <h3>Map</h3>
+            <p>Pulau, kota, lobi, arena. Medan, bangunan, cahaya, dan cuacanya saya susun.</p>
+            <p class="bukti">Contoh: 5 pulau di Raja Laut, 10 biome di Steal &amp; Glide</p>
+            <a class="tombol kecil" href="#kontak" data-pilih="Map">Pesan map</a>
+          </li>
+          <li>
+            <h3>Scripting</h3>
+            <p>Sistem main, simpan data, toko Robux, panel admin.</p>
+            <p class="bukti">Contoh: 1.081 skrip di Wash a Wreck</p>
+            <a class="tombol kecil" href="#kontak" data-pilih="Scripting">Pesan scripting</a>
+          </li>
+          <li>
+            <h3>Game utuh</h3>
+            <p>Mulai dari ide, sampai siap publish.</p>
+            <p class="bukti">Contoh: empat game di bawah ini</p>
+            <a class="tombol kecil" href="#kontak" data-pilih="Game utuh">Pesan game</a>
+          </li>
+        </ul>
+      </div>
+      <div class="panggung"></div>
+    </div>
+  </section>
+
+  <!-- Empat bagian game dibuat otomatis dari isi.js -->
+  <div id="game"></div>
+
+  <section class="adegan" id="kontak" data-dunia="6">
+    <div class="isi kiri">
+      <h2 class="judul">Nomor 5 punya kamu</h2>
+      <form class="panel pesanan" id="pesanan">
+        <fieldset>
+          <legend>Butuh apa?</legend>
+          <label><input type="radio" name="butuh" value="Map" checked><span>Map</span></label>
+          <label><input type="radio" name="butuh" value="Scripting"><span>Scripting</span></label>
+          <label><input type="radio" name="butuh" value="Game utuh"><span>Game utuh</span></label>
+        </fieldset>
+        <label class="ide" for="ide">Ceritakan idemu</label>
+        <textarea id="ide" rows="4" placeholder="Contoh: map mancing 3 pulau, gaya kartun, untuk 20 pemain."></textarea>
+        <button class="tombol" type="submit" id="kirim">Salin pesan</button>
+        <p class="kabar" id="hasil" role="status"></p>
+        <div class="kontak" id="kontakLain"></div>
+      </form>
+      <div class="panggung"><p class="kabar terang" id="skor"></p></div>
+    </div>
+    <footer>Flisky Studio. Situs ini tidak berafiliasi dengan Roblox Corporation.</footer>
+  </section>
+</main>
+
+<nav class="hotbar" id="hotbar" aria-label="Lompat ke game"></nav>
+
+<script src="isi.js"></script>
+<script src="situs.js"></script>
+<script src="dunia.js"></script>
+</body>
+</html>
