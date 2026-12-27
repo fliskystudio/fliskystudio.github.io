@@ -153,11 +153,10 @@ const pulau = { isi(o) {
 const SH = 1.42, RODA = ['RimFrontR', 'RimFrontL', 'RimRearR', 'RimRearL'];
 const mobil = { isi(o, dt, aktif) {
   const D = demo[2]; D.jalan = (D.jalan || 0) + dt*(D.selesai ? 9 : 0);
-  const kedip = s => { const f = (t*.33 + (s > 0 ? 0 : .5)) % 1; return (D.selesai || s > 0) && f < .14 ? sin(f/.14*PI) : 0; };
   const m = pasang('hachi', bingkai(0, abs(sin(t*9))*(D.selesai ? .01 : 0), 0, qY(2.2 + (tenang ? 0 : sin(t*.3)*.5) + tunjuk.x*.12), SH), m => {
-    const { ang, anak } = M3; m.G[0] = M3.cf(); anak(m, 'mataP', ang(0, 0, .95*kedip(1))); anak(m, 'mataN', ang(0, 0, .95*kedip(-1)));
+    const { ang, anak } = M3; m.G[0] = M3.cf(); anak(m, 'mataP'); anak(m, 'mataN');
     for (const r of RODA) anak(m, r, ang(0, 0, D.jalan));
-  }, { kilap: .55, lumpur: 1, lampu: D.selesai ? 1 : .35 });
+  }, { kilap: .55, lumpur: 1 });
   if (!aktif || !m) return 0;
   if (!M3.lumpur.sel) M3.lumpur.siap(m);
   D.sapu ??= -2.3;

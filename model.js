@@ -105,15 +105,14 @@ uniform mat4 uVP;uniform vec4 uT[${TULANG*3}];uniform vec3 uLo,uHi;uniform vec4 
 vec3 acak(float s){return fract(sin(vec3(s*91.7,s*47.3+1.,s*73.1+2.))*vec3(4375.5,2258.1,9631.7))*2.-1.;}
 vec3 letak(out mat3 R,out vec3 l){vec3 c=uLo+aS.xyz*(uHi-uLo);float k=clamp(uJ.x*1.7-aS.w*.7,0.,1.);k=k*k*(3.-2.*k);l=aP;vec3 p=c+(aP-c)*k;int b=int(aB+.5)*3;
 R=mat3(uT[b].xyz,uT[b+1].xyz,uT[b+2].xyz);return p*R+vec3(uT[b].w,uT[b+1].w,uT[b+2].w)+(acak(aS.w)+vec3(0.,uJ.y,.4))*(1.-k)*uJ.z;}`;
-const pM = program(KEPALA + 'out vec3 vW,vN,vP;out vec4 vC;flat out float fB;void main(){mat3 R;vW=letak(R,vP);vN=aN*R;vC=aC;fB=aB;gl_Position=uVP*vec4(vW,1.);}',
-  `in vec3 vW,vN,vP;in vec4 vC;flat in float fB;uniform vec3 uK,uM,uA,uD,uLo,uHi;uniform vec2 uF;uniform vec4 uS;uniform highp sampler3D uG;out vec4 o;${BAYANG}
+const pM = program(KEPALA + 'out vec3 vW,vN,vP;out vec4 vC;void main(){mat3 R;vW=letak(R,vP);vN=aN*R;vC=aC;gl_Position=uVP*vec4(vW,1.);}',
+  `in vec3 vW,vN,vP;in vec4 vC;uniform vec3 uK,uM,uA,uD,uLo,uHi;uniform vec2 uF;uniform vec4 uS;uniform highp sampler3D uG;out vec4 o;${BAYANG}
   void main(){
     vec3 g=normalize(vN),n=g,v=normalize(uK-vW),w=pow(vC.rgb,vec3(2.2));float e=vC.a,kilap=uS.x,busa=0.;
-    if(e>.5&&fB>.5&&fB<2.5&&uS.y>0.)w=mix(w*.55,vec3(1.,.8,.36),uS.z);
     if(uS.y>0.){ // lumpur Wash a Wreck: warna dan pola bintiknya sama dengan di game
-      vec3 q=vP*3.2;float mata=fB>.5&&fB<2.5?1.:0.,gelap=1.-smoothstep(.0,.03,dot(w,vec3(.333)));
+      vec3 q=vP*3.2;float gelap=1.-smoothstep(.0,.03,dot(w,vec3(.333)));
       float k=texture(uG,(vP-uLo)/(uHi-uLo)).r,z=sin(q.x*2.7+q.z*4.+q.y)*.5+sin(q.y*6.3-q.z*2.+q.x*1.7)*.4+cos(q.x*7.2+q.y*4.-q.z*8.)*.3+sin(q.x*19.+q.z*23.)*sin(q.y*21.+q.x*7.)*.22;
-      float t=k-mata*.42-gelap*.12*k+z*.17-smoothstep(.75,1.3,vP.y)*.06,m=smoothstep(.62,.66,t);
+      float t=k-gelap*.12*k+z*.17-smoothstep(.75,1.3,vP.y)*.06,m=smoothstep(.62,.66,t);
       busa=smoothstep(.42,.47,t)*(1.-m)*step(.02,k)*step(k,.93);
       float s=z*.5+.5;vec3 l=mix(mix(vec3(.13,.036,.012),vec3(.36,.115,.036),smoothstep(-.1,.5,s)),vec3(.53,.2,.075),smoothstep(.6,1.05,s));
       w=mix(w,l,m*(1.-gelap*.22));w=mix(w,mix(vec3(.5,.8,.92),vec3(.97,1.,1.),smoothstep(-.3,.5,z)),busa);n=normalize(n+m*.16*cos(q.yzx*vec3(7.,9.,8.)+z*5.));e*=1.-max(m,busa);kilap*=1.-max(m,busa)*.8;
@@ -191,7 +190,7 @@ function gambar(daftar, bayangan, U) { // daftar: [model, J, pilihan]
   for (const [m, J, o] of daftar) {
     if (bayangan && o.tanpaBayang) continue;
     gl.uniform4fv(u['uT[0]'], m.T); gl.uniform3fv(u.uLo, m.lo); gl.uniform3fv(u.uHi, m.hi); gl.uniform4f(u.uJ, J, o.jatuh || 0, o.sebar ?? 1.9, 0);
-    if (!bayangan) gl.uniform4f(u.uS, o.kilap || 0, o.lumpur || 0, o.lampu || 0, o.nyala ?? 1);
+    if (!bayangan) gl.uniform4f(u.uS, o.kilap || 0, o.lumpur || 0, 0, o.nyala ?? 1);
     gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.ni, gl.UNSIGNED_INT, 0);
   }
 }
