@@ -59,6 +59,11 @@ main{position:relative}
 /* layar media: slot video dan gambar */
 .layar{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--dalam);border:3px solid var(--hitam)}
 .layar.vertikal video,.layar.vertikal img{object-fit:contain}
+.layar iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.putar{font:inherit;font-weight:900;color:var(--putih);position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.putar .tombol{position:absolute;left:50%;bottom:16px;translate:-50% 0;white-space:nowrap}
+.putar:hover .tombol{filter:brightness(1.08)}
+.deret[hidden]{display:none}
 .slot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:12px;text-align:center;color:var(--redup);font-size:14px;
   background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,208,43,.07) 14px 28px)}
 .slot b{color:var(--putih);font-weight:900;font-size:17px}

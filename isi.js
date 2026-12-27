@@ -1,6 +1,11 @@
 /* ============================================================
    ISI WEBSITE. Cukup ubah file ini, file lain tidak perlu disentuh.
 
+   TRAILER YOUTUBE
+   Isi "youtube" dengan kode di belakang link videonya.
+   Contoh: https://youtu.be/xexzwOHJlmI -> youtube: "xexzwOHJlmI"
+   Videonya boleh Unlisted, asal tidak Private. Kalau kosong, yang dipakai file "utama".
+
    GAMBAR DAN VIDEO
    Taruh file di folder media/<folder game>/ dengan nama di bawah:
      utama.mp4            -> video utama
@@ -32,6 +37,7 @@ window.ISI = {
       link: "https://www.roblox.com/games/102713616083985",
       tombol: "Tahan untuk cuci",
       ajakan: "Mobilnya penuh lumpur. Cuci dari sini.",
+      youtube: "xexzwOHJlmI",
       utama: "utama.mp4",
       galeri: ["1.jpg", "2.jpg", "3.jpg"],
     },
@@ -43,11 +49,12 @@ window.ISI = {
       fakta: [
         ["Map", "5 biome: hutan, salju, rawa, gunung api, malam ajaib"],
         ["Sistem", "56 makhluk dengan 4 varian, kandang, simpan data"],
-        ["Status", "Uji tertutup"],
+        ["Status", "Sudah publik di Roblox"],
       ],
-      link: "",
+      link: "https://www.roblox.com/games/124915212827813",
       tombol: "Tahan untuk panggil",
-      ajakan: "Panggil rubahnya, tapi lepas saat dia menatap.",
+      ajakan: "Panggil Aurora Dragon, tapi lepas saat dia menatap.",
+      youtube: "u22-iUgBml4",
       utama: "utama.mp4",
       galeri: ["1.jpg", "2.jpg", "3.jpg"],
     },
@@ -59,11 +66,12 @@ window.ISI = {
       fakta: [
         ["Map", "5 pulau yang tersambung jembatan, cuaca berganti"],
         ["Sistem", "35 ikan, joran dan umpan, buku ikan, panel admin"],
-        ["Status", "Dalam pengembangan"],
+        ["Status", "Sudah publik di Roblox"],
       ],
-      link: "",
+      link: "https://www.roblox.com/games/86882571030519",
       tombol: "Tahan untuk tarik",
-      ajakan: "Ada yang menyambar. Tarik, tapi jangan sampai putus.",
+      ajakan: "Arwana Naga menyambar. Tarik, tapi jangan sampai putus.",
+      youtube: "afIsjEZLojE",
       utama: "utama.mp4",
       galeri: ["1.jpg", "2.jpg", "3.jpg"],
     },
@@ -79,7 +87,8 @@ window.ISI = {
       ],
       link: "",
       tombol: "Tahan untuk terbang",
-      ajakan: "Podnya sudah di tangan. Bawa pulang.",
+      ajakan: "Bumper siap jalan. Bawa podnya pulang.",
+      youtube: "",
       utama: "utama.mp4",
       galeri: ["1.jpg", "2.jpg", "3.jpg"],
     },

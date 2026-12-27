@@ -31,6 +31,21 @@ $('#game').outerHTML = game.map((g, i) => {
 
 /* ---------- slot media ---------- */
 const videoKah = f => /\.(mp4|webm|mov|m4v)$/i.test(f);
+// Trailer YouTube: gambar sampul dulu, pemutarnya baru dimuat saat ditekan supaya halaman tetap ringan.
+const ytKah = f => f && f.startsWith('yt:');
+function sampulYt(id, nama) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'putar'; b.setAttribute('aria-label', `Putar trailer ${nama}`);
+  b.innerHTML = `<img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/maxresdefault.jpg" alt=""><span class="tombol">Putar trailer</span>`;
+  b.onclick = () => {
+    if (location.protocol === 'file:') return void open(`https://youtu.be/${id}`, '_blank', 'noopener'); // YouTube menolak diputar dari file lokal
+    const f = document.createElement('iframe');
+    f.title = `Trailer ${nama}`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1`;
+    b.replaceWith(f);
+  };
+  return b;
+}
 function muat(berkas, nama) {
   return new Promise((ya, tidak) => {
     if (!berkas) return tidak();
@@ -53,20 +68,23 @@ function muat(berkas, nama) {
 const tampak = new IntersectionObserver(d => d.forEach(e => {
   const v = $('video', e.target);
   if (v) e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+  if (!e.isIntersecting && !document.fullscreenElement && $('iframe', e.target)) e.target.henti(); // trailer tidak terus bersuara setelah ditinggal
 }), { threshold: .35 });
 
 function siapkan(i) {
   const g = game[i], layar = $(`[data-layar="${i}"]`), deret = $(`[data-deret="${i}"]`);
-  const daftar = [g.utama, ...g.galeri].map(f => f && `media/${g.folder}/${f}`);
+  const daftar = [g.youtube ? `yt:${g.youtube}` : g.utama, ...g.galeri].map(f => f && (ytKah(f) ? f : `media/${g.folder}/${f}`));
   const kosong = f => {
     layar.innerHTML = lokal
       ? `<div class="slot"><b>Slot ${videoKah(f) ? 'video' : 'gambar'}</b>taruh file di sini<code>website/${aman(f)}</code></div>`
       : '<div class="slot"><b>Cuplikan segera hadir</b></div>';
   };
   let giliran = 0;
+  layar.henti = () => pilih(0);
   const pilih = async k => {
     const ini = ++giliran;
     [...deret.children].forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+    if (ytKah(daftar[k])) { layar.classList.remove('vertikal'); return layar.replaceChildren(sampulYt(daftar[k].slice(3), g.nama)); }
     try {
       const m = await muat(daftar[k], `${g.nama}, cuplikan ${k + 1}`);
       if (ini !== giliran) return;
@@ -78,16 +96,17 @@ function siapkan(i) {
       }
     } catch { if (ini === giliran) kosong(daftar[k]); }
   };
-  daftar.forEach((f, k) => {
+  const cek = daftar.map((f, k) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = k ? `Gambar ${k}` : 'Video';
     b.setAttribute('aria-label', `${g.nama}, cuplikan ${k + 1}`);
     b.onclick = () => pilih(k);
     deret.append(b);
-    muat(f, '').then(m => { b.replaceChildren(m); if (m.pause) m.pause(); b.dataset.ada = 1; },
+    return muat(ytKah(f) ? `https://i.ytimg.com/vi/${f.slice(3)}/mqdefault.jpg` : f, '').then(m => { b.replaceChildren(m); if (m.pause) m.pause(); b.dataset.ada = 1; },
       () => { if (!lokal) b.hidden = true; });
   });
+  if (!lokal) { deret.hidden = true; Promise.all(cek).then(() => { deret.hidden = deret.querySelectorAll('[data-ada]').length < 2; }); }
   pilih(0);
   tampak.observe(layar);
 }
